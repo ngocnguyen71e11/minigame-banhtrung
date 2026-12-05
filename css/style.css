@@ -1,0 +1,932 @@
+
+/* =========================
+   CÀI ĐẶT CHUNG
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(circle at top, #fff4d6, transparent 45%),
+        #f4ead5;
+    color: #284b35;
+    min-height: 100vh;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =========================
+   GAME CONTAINER
+========================= */
+
+.game-container {
+    width: 100%;
+    max-width: 1250px;
+    min-height: 100vh;
+    margin: auto;
+    padding: 20px;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+    text-align: center;
+    background: #245c3b;
+    color: #fff3d4;
+    padding: 25px 15px;
+    border-radius: 18px;
+    border: 4px solid #d9b85c;
+    box-shadow: 0 6px 15px #00000020;
+}
+
+.header-decoration {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.header h1 {
+    font-size: clamp(22px, 4vw, 36px);
+    letter-spacing: 2px;
+    color: #ffdf83;
+}
+
+.header p {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+/* =========================
+   SCREEN
+========================= */
+
+.screen {
+    margin-top: 25px;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   INTRO SCREEN
+========================= */
+
+.intro-content {
+    max-width: 650px;
+    margin: 45px auto;
+    text-align: center;
+    background: #fffdf5;
+    padding: 45px 25px;
+    border-radius: 22px;
+    border: 2px solid #e6d39a;
+    box-shadow: 0 8px 25px #00000012;
+}
+
+.intro-icon {
+    font-size: 80px;
+    margin-bottom: 15px;
+}
+
+.intro-content h2 {
+    color: #245c3b;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.intro-content p {
+    line-height: 1.8;
+    color: #65705e;
+    margin-bottom: 25px;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.main-button {
+    background: #bd3530;
+    color: white;
+    padding: 15px 35px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: 0.3s;
+    box-shadow: 0 4px 0 #85241e;
+}
+
+.main-button:hover {
+    background: #d54b40;
+    transform: translateY(-3px);
+}
+
+.main-button:active {
+    transform: translateY(2px);
+    box-shadow: none;
+}
+
+/* =========================
+   GAME INFO
+========================= */
+
+.game-info {
+    display: grid;
+    grid-template-columns: 100px 1fr 120px;
+    align-items: center;
+    gap: 20px;
+    background: white;
+    border-radius: 12px;
+    padding: 18px;
+    border: 1px solid #e6d39a;
+}
+
+.game-info div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.info-label {
+    font-size: 11px;
+    color: #999;
+    font-weight: bold;
+}
+
+.game-info strong {
+    color: #245c3b;
+    font-size: 17px;
+}
+
+.progress-container {
+    height: 12px;
+    background: #e8e8d8;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #72a64e, #245c3b);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+/* =========================
+   INSTRUCTION
+========================= */
+
+.instruction {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #fff3ce;
+    border-left: 5px solid #e2a72f;
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 8px;
+    color: #76521c;
+}
+
+.instruction span {
+    font-size: 25px;
+}
+
+/* =========================
+   GAME LAYOUT
+========================= */
+
+.game-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 20px;
+}
+
+.work-area,
+.ingredient-area {
+    background: #fffdf5;
+    padding: 22px;
+    border-radius: 16px;
+    border: 1px solid #e4d7b6;
+    box-shadow: 0 5px 15px #0000000c;
+}
+
+.work-area h2,
+.ingredient-area h2 {
+    font-size: 18px;
+    color: #245c3b;
+    margin-bottom: 20px;
+}
+
+/* =========================
+   CAKE AREA
+========================= */
+
+.cake-area {
+    min-height: 300px;
+    background: #edf2df;
+    border: 2px dashed #a4b88c;
+    border-radius: 15px;
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    overflow: hidden;
+}
+
+.cake {
+    position: relative;
+    width: min(230px, 80%);
+    height: 180px;
+    perspective: 600px;
+    transform-style: preserve-3d;
+}
+
+/* .leaf-base {
+    position: absolute;
+    inset: 30px 5px 5px;
+    background: linear-gradient(135deg, #5c9b42, #226432);
+    border-radius: 8px;
+    transform: rotateX(55deg) rotateZ(-4deg);
+    box-shadow: 0 12px 10px #25472b55;
+} */
+
+/* .leaf-base span {
+    font-size: 55px;
+    display: block;
+    text-align: center;
+    padding-top: 15px;
+} */
+
+#cake-layers {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+}
+
+.cake-layer {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 43px;
+    animation: layerAppear 0.5s ease both;
+    pointer-events: none;
+}
+
+@keyframes layerAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-35px) scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+#cake-caption {
+    text-align: center;
+    color: #718268;
+    font-size: 13px;
+}
+
+.selected-list {
+    margin-top: 22px;
+}
+
+.selected-list h3 {
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+#selected-ingredients {
+    min-height: 45px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    color: #999;
+    font-size: 13px;
+}
+
+.selected-tag {
+    background: #e7f0dc;
+    color: #315d37;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+/* =========================
+   INGREDIENT AREA
+========================= */
+
+.ingredient-description {
+    font-size: 13px;
+    color: #8c8c7b;
+    margin-top: -12px;
+    margin-bottom: 20px;
+}
+
+.ingredient-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.ingredient {
+    background: #f7f5e9;
+    border: 2px solid #e2dfcb;
+    border-radius: 12px;
+    min-height: 105px;
+    padding: 12px 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    color: #3b5439;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.25s;
+}
+
+.ingredient:hover {
+    background: #e9f2df;
+    border-color: #75a35b;
+    transform: translateY(-4px);
+    box-shadow: 0 5px 10px #00000012;
+}
+
+.ingredient:active {
+    transform: scale(0.95);
+}
+
+.ingredient-icon {
+    font-size: 35px;
+}
+
+/* =========================
+   RESTART
+========================= */
+
+.restart-button {
+    display: block;
+    margin: 25px auto 0;
+    border: 1px solid #bd3530;
+    background: transparent;
+    color: #bd3530;
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.restart-button:hover {
+    background: #bd3530;
+    color: white;
+}
+
+/* =========================
+   COOKING SCREEN
+========================= */
+
+#cooking-screen {
+    text-align: center;
+    background: #fffdf5;
+    padding: 35px 20px;
+    border-radius: 20px;
+    border: 2px solid #e6d39a;
+}
+
+#cooking-screen h2 {
+    color: #245c3b;
+    font-size: 27px;
+}
+
+.cooking-description {
+    color: #888;
+    margin: 15px 0;
+}
+
+.cooking-scene {
+    position: relative;
+    width: 300px;
+    height: 280px;
+    margin: 30px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.pot {
+    position: relative;
+    width: 190px;
+    z-index: 2;
+}
+
+.pot-lid {
+    background: #9c5730;
+    height: 20px;
+    border-radius: 50%;
+    color: transparent;
+    border: 3px solid #673c24;
+}
+
+.pot-body {
+    height: 125px;
+    background: linear-gradient(90deg, #7d3f25, #bb7043, #783b25);
+    border: 5px solid #65371f;
+    border-radius: 15px 15px 45px 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    font-size: 38px;
+    box-shadow: inset 0 -12px 0 #542b1c;
+}
+
+.fire {
+    font-size: 35px;
+    margin-top: 5px;
+    animation: fireMove 0.5s infinite alternate;
+}
+
+@keyframes fireMove {
+    from {
+        transform: scale(0.95);
+    }
+
+    to {
+        transform: scale(1.1);
+    }
+}
+
+.steam {
+    position: absolute;
+    font-size: 35px;
+    opacity: 0;
+    animation: steamMove 2s infinite;
+}
+
+.steam-one {
+    top: 20px;
+    left: 80px;
+}
+
+.steam-two {
+    top: 0;
+    left: 140px;
+    animation-delay: 0.6s;
+}
+
+.steam-three {
+    top: 20px;
+    right: 65px;
+    animation-delay: 1.2s;
+}
+
+@keyframes steamMove {
+    0% {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+}
+
+.cooking-progress {
+    width: 80%;
+    max-width: 500px;
+    height: 15px;
+    background: #e8e8d8;
+    border-radius: 20px;
+    margin: 25px auto 15px;
+    overflow: hidden;
+}
+
+#cooking-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #efaa39, #bd3530);
+    transition: width 0.2s linear;
+}
+
+#cooking-status {
+    color: #245c3b;
+    margin: 15px 0;
+}
+
+/* =========================
+   RESULT SCREEN
+========================= */
+
+#result-screen {
+    text-align: center;
+    background: #fffdf5;
+    padding: 45px 20px;
+    border-radius: 20px;
+    border: 2px solid #e6d39a;
+}
+
+.result-icon {
+    font-size: 85px;
+    margin-bottom: 15px;
+}
+
+#result-title {
+    color: #bd3530;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+#result-description {
+    color: #777;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+
+/* =========================
+   BÁNH CHƯNG HOÀN CHỈNH
+========================= */
+
+.final-cake {
+    margin: 40px auto;
+}
+
+.finished-cake {
+    position: relative;
+    width: 190px;
+    height: 170px;
+    margin: auto;
+
+    background: linear-gradient(
+        145deg,
+        #83b94f,
+        #397b36 55%,
+        #20572d
+    );
+
+    border: 6px solid #285a30;
+    border-radius: 9px;
+
+    transform: perspective(600px) rotateX(5deg) rotateZ(-3deg);
+
+    box-shadow:
+        0 12px 15px #00000025,
+        inset 0 0 15px #164c2633;
+
+    overflow: hidden;
+}
+
+/* Gân lá dong */
+.finished-leaf {
+    position: absolute;
+    inset: 8px;
+
+    border: 1px solid #a6ce73;
+    border-radius: 5px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 25px,
+            #a2c96c33 26px,
+            transparent 28px
+        );
+
+    opacity: 0.8;
+}
+
+/* Hai sợi lạt chéo nhau */
+.finished-string {
+    position: absolute;
+    z-index: 3;
+
+    background: linear-gradient(
+        90deg,
+        #c6a45e,
+        #fff0bd,
+        #c6a45e
+    );
+
+    box-shadow: 0 0 3px #4c361c;
+    border-radius: 3px;
+}
+
+
+/* Lạt thứ nhất: chạy dọc chính giữa bánh */
+.string-one {
+    width: 7px;
+    height: 100%;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Lạt thứ hai: chạy ngang chính giữa bánh */
+.string-two {
+    width: 100%;
+    height: 7px;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+}
+
+/* Không sử dụng lạt thứ ba */
+.string-three {
+    display: none;
+}
+
+
+/* Chữ bên dưới bánh */
+.final-cake p {
+    margin-top: 25px;
+
+    color: #245c3b;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #8d9277;
+    font-size: 13px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 750px) {
+
+    .game-container {
+        padding: 12px;
+    }
+
+    .game-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .game-info {
+        grid-template-columns: 75px 1fr 85px;
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .game-info strong {
+        font-size: 14px;
+    }
+
+    .work-area,
+    .ingredient-area {
+        padding: 16px;
+    }
+
+    .ingredient {
+        min-height: 95px;
+    }
+
+    .intro-content {
+        margin: 25px auto;
+        padding: 35px 20px;
+    }
+
+    #cooking-screen h2 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 380px) {
+    .ingredient-list {
+        gap: 8px;
+    }
+
+    .ingredient {
+        font-size: 12px;
+    }
+}
+
+/* HÌNH DÁNG LÁ DONG */
+
+.dong-leaf {
+    position: relative;
+    width: 185px;
+    height: 95px;
+    background: linear-gradient(
+        135deg,
+        #83bd55 0%,
+        #397d36 45%,
+        #17572e 100%
+    );
+
+    clip-path: polygon(
+        0% 50%,
+        12% 35%,
+        35% 15%,
+        75% 4%,
+        100% 0%,
+        91% 30%,
+        70% 65%,
+        45% 88%,
+        10% 100%
+    );
+
+    transform: rotate(-8deg);
+    filter: drop-shadow(0 4px 4px #183d2255);
+    animation: layerAppear 0.5s ease both;
+}
+
+.leaf-vein {
+    position: absolute;
+    width: 90%;
+    height: 2px;
+    background: #b0d17a;
+    top: 50%;
+    left: 5%;
+    transform: rotate(-25deg);
+    border-radius: 50%;
+}
+
+.side-left {
+    width: 35%;
+    top: 40%;
+    left: 20%;
+    transform: rotate(15deg);
+    opacity: 0.7;
+}
+
+.side-right {
+    width: 35%;
+    top: 60%;
+    left: 45%;
+    transform: rotate(-55deg);
+    opacity: 0.7;
+}
+/* Bánh chưng bị hỏng */
+.finished-cake.broken {
+    transform: rotate(-8deg) scale(0.9);
+    border-radius: 25px 8px 30px 12px;
+    background: linear-gradient(135deg, #667d38, #344b20);
+    border: 3px dashed #8b5a2b;
+    opacity: 0.85;
+}
+
+.finished-cake.broken .finished-leaf {
+    transform: rotate(25deg) translate(15px, -10px);
+    border-radius: 60% 10% 50% 10%;
+}
+
+.finished-cake.broken .finished-string {
+    background: #b28a4b;
+    opacity: 0.7;
+}
+
+.finished-cake.broken::after {
+    content: "💥";
+    position: absolute;
+    top: -25px;
+    right: -25px;
+    font-size: 35px;
+}
+
+/* =========================
+   BÁNH CHƯNG BỊ HỎNG
+========================= */
+
+#final-cake.broken {
+    position: relative;
+    transform: rotate(-12deg) scale(0.88);
+    transform-origin: center;
+    border-radius: 25px 8px 35px 12px;
+
+    background: linear-gradient(
+        135deg,
+        #536b2d,
+        #87934b 45%,
+        #35451f
+    );
+
+    border: 4px solid #554329;
+    box-shadow:
+        8px 12px 15px rgba(0, 0, 0, 0.3),
+        inset 5px 5px 12px rgba(0, 0, 0, 0.25);
+
+    clip-path: polygon(
+        8% 5%,
+        92% 0%,
+        100% 25%,
+        87% 45%,
+        96% 90%,
+        55% 100%,
+        30% 88%,
+        0% 95%,
+        5% 55%,
+        0% 20%
+    );
+}
+
+/* Lá dong bị bung */
+#final-cake.broken::before {
+    content: "";
+    position: absolute;
+    width: 75%;
+    height: 45%;
+    top: -12%;
+    left: 55%;
+
+    background: linear-gradient(
+        135deg,
+        #789b3b,
+        #a4b95b,
+        #49652b
+    );
+
+    border: 3px solid #3e5725;
+    border-radius: 80% 10% 70% 15%;
+
+    transform: rotate(28deg);
+    z-index: 5;
+}
+
+/* Phần nhân bị lộ ra */
+#final-cake.broken::after {
+    content: "🌾 🫘 🥩";
+    position: absolute;
+    right: -15px;
+    bottom: -12px;
+
+    font-size: 24px;
+    transform: rotate(18deg);
+    z-index: 6;
+}
+
+/* Lá dong bên trong bị nhăn và lệch */
+#final-cake.broken .finished-leaf {
+    transform: rotate(22deg) skew(12deg, -8deg);
+    border-radius: 35% 5% 50% 10%;
+    filter: brightness(0.65);
+}
+
+/* Lạt buộc bị lệch */
+#final-cake.broken .finished-string {
+    background: #b28a4b;
+    height: 6px;
+    box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.4);
+}
+
+#final-cake.broken .string-one {
+    transform: translateX(-50%) rotate(9deg);
+    left: 43%;
+}
+
+#final-cake.broken .string-two {
+    transform: translateY(-50%) rotate(-12deg);
+    top: 58%;
+}

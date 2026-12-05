@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Испытание: приготовление баньчынга</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <div class="game-container">
+
+        <!-- ЗАГОЛОВОК -->
+        <header class="header">
+            <div class="header-decoration">🌸 ✨ 🌸</div>
+            <h1>ИСПЫТАНИЕ: ПРИГОТОВЛЕНИЕ БАНЬЧЫНГА</h1>
+            <p>Откройте для себя традиционную кухню Вьетнама на праздник Тет</p>
+        </header>
+
+        <!-- ПРИВЕТСТВЕННЫЙ ЭКРАН -->
+        <section id="intro-screen" class="screen">
+            <div class="intro-content">
+                <div class="intro-icon">🎋</div>
+                <h2>Вы готовы?</h2>
+                <p>
+                    Попробуйте самостоятельно приготовить традиционный вьетнамский пирог баньчынг.
+                    Выбирайте правильные ингредиенты и соблюдайте порядок!
+                </p>
+                <button id="start-button" class="main-button">
+                    НАЧАТЬ ИГРУ
+                </button>
+            </div>
+        </section>
+
+        <!-- ИГРОВОЙ ЭКРАН -->
+        <section id="game-screen" class="screen hidden">
+
+            <div class="game-info">
+                <div>
+                    <span class="info-label">ПРОГРЕСС</span>
+                    <strong id="step-counter">0 / 8</strong>
+                </div>
+
+                <div class="progress-container">
+                    <div id="progress-bar"></div>
+                </div>
+
+                <div>
+                    <span class="info-label">ЭТАП</span>
+                    <strong id="stage-name">Приготовление</strong>
+                </div>
+            </div>
+
+            <div class="instruction">
+                <span>💡</span>
+                <p id="instruction-text">
+                    Выберите первый ингредиент, чтобы начать!
+                </p>
+            </div>
+
+            <div class="game-layout">
+
+                <!-- МЕСТО ДЛЯ ПРИГОТОВЛЕНИЯ -->
+                <div class="work-area">
+
+                    <h2>🥢 ГОТОВИМ БАНЬЧЫНГ</h2>
+
+                    <div id="cake-area" class="cake-area">
+
+                        <div id="cake" class="cake">
+                            <div id="cake-layers"></div>
+                        </div>
+
+                        <p id="cake-caption">
+                            Здесь будет ваш баньчынг!
+                        </p>
+
+                    </div>
+
+                    <div class="selected-list">
+                        <h3>Выбранные ингредиенты</h3>
+                        <div id="selected-ingredients">
+                            Пока нет выбранных ингредиентов
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- ИНГРЕДИЕНТЫ -->
+                <div class="ingredient-area">
+
+                    <h2>🧺 ИНГРЕДИЕНТЫ</h2>
+
+                    <p class="ingredient-description">
+                        Нажмите на ингредиент, который хотите использовать.
+                    </p>
+
+                    <div id="ingredient-list" class="ingredient-list">
+
+                        <button class="ingredient" data-ingredient="la-dong">
+                            <span class="ingredient-icon">🍃</span>
+                            <span>Листья донг</span>
+                        </button>
+
+                        <button class="ingredient" data-ingredient="nep">
+                            <span class="ingredient-icon">🌾</span>
+                            <span>Клейкий рис</span>
+                        </button>
+
+                        <button class="ingredient" data-ingredient="dau-xanh">
+                            <span class="ingredient-icon">🫘</span>
+                            <span>Маш (зелёные бобы)</span>
+                        </button>
+
+                        <button class="ingredient" data-ingredient="thit">
+                            <span class="ingredient-icon">🥩</span>
+                            <span>Свинина</span>
+                        </button>
+
+                        <button class="ingredient" data-ingredient="lat">
+                            <span class="ingredient-icon">🪢</span>
+                            <span>Бамбуковые завязки</span>
+                        </button>
+
+                        <button class="ingredient" data-ingredient="ca-rot">
+                            <span class="ingredient-icon">🥕</span>
+                            <span>Морковь</span>
+                        </button>
+
+                        <button class="ingredient" data-ingredient="khoai-tay">
+                            <span class="ingredient-icon">🥔</span>
+                            <span>Картофель</span>
+                        </button>
+
+                        <button class="ingredient" data-ingredient="hanh-la">
+                            <span class="ingredient-icon">🧅</span>
+                            <span>Зелёный лук</span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <button id="restart-button" class="restart-button">
+                ↻ Начать заново
+            </button>
+
+        </section>
+
+        <!-- ЭКРАН ВАРКИ -->
+        <section id="cooking-screen" class="screen hidden">
+
+            <h2>🔥 ПОРА ВАРИТЬ БАНЬЧЫНГ!</h2>
+
+            <p class="cooking-description">
+                Вы закончили готовить пирог. Теперь нужно подождать, пока он сварится!
+            </p>
+
+            <div class="cooking-scene">
+
+                <div class="steam steam-one">〰️</div>
+                <div class="steam steam-two">〰️</div>
+                <div class="steam steam-three">〰️</div>
+
+                <div class="pot">
+                    <div class="pot-lid">▰</div>
+                    <div class="pot-body">
+                        <span>🍃</span>
+                        <span>🍃</span>
+                        <span>🍃</span>
+                    </div>
+                </div>
+
+                <div class="fire">🔥 🔥 🔥</div>
+
+            </div>
+
+            <div class="cooking-progress">
+                <div id="cooking-bar"></div>
+            </div>
+
+            <h3 id="cooking-status">Подготовка к варке...</h3>
+            <p id="cooking-time">0%</p>
+
+        </section>
+
+        <!-- ЭКРАН РЕЗУЛЬТАТА -->
+        <section id="result-screen" class="screen hidden">
+
+            <div id="result-icon" class="result-icon">🎉</div>
+
+            <h2 id="result-title">ПОЗДРАВЛЯЕМ!</h2>
+
+            <p id="result-description">
+                Вы приготовили баньчынг!
+            </p>
+
+            <div id="final-cake" class="final-cake hidden">
+                <div class="finished-cake" id="finished-cake">
+                    <div class="finished-leaf"></div>
+                    <div class="finished-string string-one"></div>
+                    <div class="finished-string string-two"></div>
+                    <div class="finished-string string-three"></div>
+                </div>
+                <p>🎋 ТРАДИЦИОННЫЙ ВЬЕТНАМСКИЙ БАНЬЧЫНГ 🎋</p>
+            </div>
+
+            <button id="play-again-button" class="main-button">
+                ИГРАТЬ СНОВА
+            </button>
+
+        </section>
+
+        <footer>
+            <p>🌸 Вьетнамский Тет — праздник традиций 🌸</p>
+        </footer>
+
+    </div>
+
+    <script src="/js/script.js"></script>
+
+</body>
+
+</html>
